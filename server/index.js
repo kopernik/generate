@@ -3,6 +3,8 @@ import cors from 'cors'
 import express from 'express'
 import { generateHeadlines } from '../client/lib/generate-headlines.js'
 
+import { generateArticle } from '../client/lib/generate-article.js'
+
 const app = express()
 const port = Number(process.env.PORT) || 3001
 
@@ -17,6 +19,11 @@ app.get('/api/health', (_request, response) => {
 
 app.post('/api/generate-headlines', async (request, response) => {
   const { status, body } = await generateHeadlines(request.body || {})
+  return response.status(status).json(body)
+})
+
+app.post('/api/generate-article', async (request, response) => {
+  const { status, body } = await generateArticle(request.body || {})
   return response.status(status).json(body)
 })
 
